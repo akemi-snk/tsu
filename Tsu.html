@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Tsu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(-45deg, #ffd6e8, #ffe6f0, #fce4ff, #fff0f5);
+  background-size: 400% 400%;
+  min-height:100vh;
+  overflow-x: hidden;
+  animation: gradientBG 15s ease infinite;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* Contenedor principal que maneja las pantallas */
+.screens-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.screen{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  transition:opacity .8s, transform .8s;
+  z-index: 1;
+  overflow-y: hidden;
+}
+
+/* Pantalla de carta con scroll */
+.screen.scroll{
+  position: relative;
+  justify-content: flex-start;
+  padding-top: 30px;
+  padding-bottom: 50px;
+  min-height: auto;
+  height: auto;
+  overflow-y: visible;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(20px);
+  z-index: 0;
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:3em;
+  color:#d94f8b;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+  font-size: 1.2em;
+  color: #ff6ba6;
+  margin-bottom: 20px;
+}
+
+.tap{
+  margin-top:25px;
+  font-size:1em;
+  opacity:.9;
+  animation:pulse 1.5s infinite;
+  color: #ff6ba6;
+  background: rgba(255,255,255,0.7);
+  padding: 10px 15px;
+  border-radius: 50px;
+  display: inline-block;
+  backdrop-filter: blur(5px);
+}
+
+@keyframes pulse{
+  0%,100%{transform: scale(1); opacity:.7}
+  50%{transform: scale(1.05); opacity:1}
+}
+
+/* Cuadro */
+.card{
+  background: rgba(255, 255, 255, 0.92);
+  border-radius:25px;
+  padding:30px 25px;
+  box-shadow:0 20px 40px rgba(0,0,0,.1), 0 0 0 1px rgba(255,182,193,0.2);
+  max-width:360px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin: 0 auto;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #ff9ec0, #ff6ba6, #ff9ec0);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,.15), 0 0 0 1px rgba(255,182,193,0.3);
+}
+
+/* Botones */
+.btns{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  margin-top:25px;
+  flex-wrap: wrap;
+}
+
+button{
+  border:none;
+  padding:12px 28px;
+  border-radius:50px;
+  font-size:1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+button:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+.yes{
+  background: linear-gradient(135deg, #ff6ba6, #ff4081);
+  color:#fff;
+  transition: all 0.3s;
+}
+
+.yes:hover, .yes:active {
+  background: linear-gradient(135deg, #ff4081, #ff6ba6);
+  box-shadow: 0 8px 20px rgba(255, 107, 166, 0.4);
+  transform: translateY(-3px);
+}
+
+.no{
+  background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+  color:#666;
+}
+
+.no:hover, .no:active {
+  background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
+  transform: translateY(-3px);
+}
+
+/* Imagen */
+img{
+  width:100%;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  border: 5px solid white;
+}
+
+/* Carta - AHORA CON SCROLL CORRECTO */
+.letter-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.letter{
+  font-family:'Great Vibes',cursive;
+  font-size:1.6em;
+  color:#b03c6f;
+  line-height:1.5;
+  position:relative;
+  text-align: left;
+  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 40px;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  right: 30px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff9ec0, transparent);
+}
+
+.letter br {
+  margin-bottom: 10px;
+  display: block;
+}
+
+.letter img {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Partículas */
+.particle{
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:radial-gradient(circle,#ff7bbf,#ffb3d9);
+  border-radius:50%;
+  animation:float 1.5s ease-out forwards;
+  z-index: 100;
+  box-shadow: 0 0 10px rgba(255, 123, 191, 0.7);
+}
+
+@keyframes float{
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100%{
+    transform:translateY(-100px) rotate(360deg) scale(0);
+    opacity:0;
+  }
+}
+
+/* Decoraciones de fondo */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  color: rgba(255, 107, 166, 0.15);
+  z-index: 0;
+  animation: floatHeart 15s infinite linear;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+  }
+}
+
+/* Controles de música */
+.music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.9);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.music-control:hover {
+  transform: scale(1.1);
+}
+
+.music-control i {
+  font-size: 24px;
+  color: #ff6ba6;
+}
+
+/* Efecto de brillo en textos importantes */
+.highlight {
+  color: #ff4081;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 64, 129, 0.3);
+}
+
+/* Estilos para el botón grande de SÍ */
+#yesBig {
+  font-size: 1.3em;
+  padding: 15px 35px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Botón para volver al inicio */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff6ba6;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s;
+}
+
+.back-to-top:hover {
+  transform: scale(1.1);
+  background: #ff4081;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 480px) {
+  h1 { font-size: 2.5em; }
+  .card { padding: 25px 20px; max-width: 320px; }
+  .letter { font-size: 1.4em; padding: 25px 20px; }
+  button { padding: 12px 24px; min-width: 90px; }
+  .screen { padding: 15px; }
+  .screen.scroll { padding-top: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio id="music1" loop>
+  <source src="music1.mp3" type="audio/mpeg">
+</audio>
+<audio id="music2">
+  <source src="https://files.catbox.moe/ktnvht.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Controles de música -->
+<div class="music-control" onclick="toggleMusic()">
+  <i class="fas fa-volume-up"></i>
+</div>
+
+<!-- Botón para volver arriba (solo visible en la carta) -->
+<div class="back-to-top hidden" id="backToTop" onclick="scrollToTop()">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Contenedor de todas las pantallas -->
+<div class="screens-container">
+  <!-- Pantalla 1 -->
+  <div class="screen" id="s1">
+    <div class="card">
+      <h1>Hola Tsu 💌</h1>
+      <p class="subtitle">tengo algo especial que decirte</p>
+      <div class="tap">Toca la pantalla para comenzar ✨</div>
+    </div>
+  </div>
+
+  <!-- Pantalla 2 -->
+  <div class="screen hidden" id="s2">
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/17/3b/6e/173b6e3ff8c5af70c272c4d296167c21.jpg">
+      <p>¿Quieres ver algo especial que preparé para ti?</p>
+      <div class="btns">
+        <button class="yes" onclick="yes()">¡Claro que sí!</button>
+        <button class="no" onclick="nope()">Ahora no</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla 3 -->
+  <div class="screen hidden" id="s3">
+    <div class="card">
+      <img src="https://media.tenor.com/xExpUGqt4_EAAAAM/oh.gif">
+      <p>¿Estás completamente segura?</p>
+      <div class="btns">
+        <button class="yes" id="yesGrow" onclick="yes()">Totalmente segura</button>
+        <button class="no" onclick="growYes()">Mejor no</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla 4 -->
+  <div class="screen hidden" id="s4">
+    <div class="card">
+      <img src="https://i.pinimg.com/originals/56/a6/14/56a614261d423da1825452363174c685.gif">
+      <p>¡No me dejas otra opción!</p>
+      <div class="btns">
+        <button class="yes" id="yesBig" onclick="yes()">SÍ</button>
+        <button class="no" style="position:absolute;bottom:20px;right:20px">NO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla 5 - Carta con scroll -->
+  <div class="screen hidden scroll" id="s5">
+    <div class="letter-container">
+      <div class="card letter" onclick="particles(event)">
+        Tsu 💐<br><br>
+
+        Cuatro meses pueden parecer poco tiempo,
+        pero contigo se sintieron diferentes.
+        Tal vez porque nuestra amistad nació de una forma sencilla,
+        entre mensajes, risas y momentos compartidos
+        que, sin darme cuenta, se volvieron importantes para mí <span class="highlight">🤍</span><br><br>
+
+        Aunque nuestra amistad sea virtual,
+        siempre la sentí cercana.
+        De esas que no necesitan explicación,
+        que simplemente se dan,
+        y que se quedan aunque el tiempo pase
+        o las conversaciones no sean tan seguidas <span class="highlight">✨</span><br><br>
+
+        Este último mes quizá no hablamos tanto,
+        no jugamos como antes,
+        y cada uno estuvo con sus cosas.
+        Aun así, quiero que sepas algo:
+        nunca dejé de recordarte.
+        Hay personas que no están todos los días,
+        pero aun así ocupan un lugar bonito,
+        y tú eres una de ellas <span class="highlight">💭</span><br><br>
+
+        Gracias por estos cuatro meses de amistad,
+        por las risas,
+        por los momentos tranquilos,
+        por ser tú tal como eres.
+        No sabes cuánto valoro eso <span class="highlight">🌸</span><br><br>
+
+        Quiero que recuerdes que aquí tienes a alguien
+        que te apoya,
+        que te escucha
+        y que estará para ti siempre que lo necesites,
+        sin importar el momento o la distancia <span class="highlight">🤍</span><br><br>
+
+        Y también quiero decirte algo importante:
+        cuídate mucho.
+        Descansa bien,
+        no te desveles tanto,
+        come a tus horas
+        y sé amable contigo misma.
+        Tu bienestar importa,
+        incluso en los días en los que no lo notas <span class="highlight">✨</span><br><br>
+
+        Ojalá sigamos compartiendo momentos,
+        sin presión,
+        a nuestro ritmo,
+        con la misma tranquilidad con la que empezó todo.
+        Me alegra mucho haberte conocido,
+        y espero que esta amistad siga creciendo,
+        poquito a poquito <span class="highlight">💫</span><br><br>
+
+        Con mucho cariño,<br>
+        <span style="font-size: 1.2em; color: #ff4081;">Akemi 🤍</span><br><br>
+
+        <img src="final.jpg">
+      </div>
+      
+      <!-- Espacio adicional al final para mejor scroll -->
+      <div style="height: 50px; text-align: center; color: #ff6ba6; opacity: 0.7;">
+        <i class="fas fa-heart"></i> Fin de la carta <i class="fas fa-heart"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let grow = 1;
+let musicEnabled = true;
+let hearts = [];
+
+// Crear corazones flotantes de fondo
+function createFloatingHearts() {
+  const heartIcons = ['💖', '💕', '🌸', '✨', '💫', '💐', '💌'];
+  const colors = ['#ff9ec0', '#ffb3d9', '#ffd6e8', '#ff9ec0', '#ffb3d9', '#ffd6e8'];
+  
+  for(let i = 0; i < 15; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.opacity = Math.random() * 0.2 + 0.1;
+    heart.style.animationDuration = (Math.random() * 20 + 10) + 's';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    document.body.appendChild(heart);
+    hearts.push(heart);
+  }
+}
+
+// Control de música
+function toggleMusic() {
+  const musicControl = document.querySelector('.music-control i');
+  if (musicEnabled) {
+    document.getElementById('music1').pause();
+    document.getElementById('music2').pause();
+    musicControl.className = 'fas fa-volume-mute';
+    musicControl.style.color = '#999';
+  } else {
+    // Solo reproducir si ya estamos en una pantalla con música
+    const currentScreen = current();
+    if (currentScreen === 's2' || currentScreen === 's3' || currentScreen === 's4') {
+      document.getElementById('music1').play().catch(e => console.log("Autoplay bloqueado"));
+    }
+    musicControl.className = 'fas fa-volume-up';
+    musicControl.style.color = '#ff6ba6';
+  }
+  musicEnabled = !musicEnabled;
+}
+
+// Mostrar/ocultar botón de volver arriba
+function toggleBackToTop() {
+  const backToTop = document.getElementById('backToTop');
+  const screen5 = document.getElementById('s5');
+  
+  if (!screen5.classList.contains('hidden')) {
+    // Estamos en la pantalla de la carta
+    backToTop.classList.remove('hidden');
+    
+    // Controlar visibilidad del botón según el scroll
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTop.classList.remove('hidden');
+      } else {
+        backToTop.classList.add('hidden');
+      }
+    });
+  } else {
+    backToTop.classList.add('hidden');
+  }
+}
+
+// Ir al inicio de la página
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+document.getElementById('s1').onclick = () => {
+  change('s1', 's2');
+  createFloatingHearts();
+}
+
+function nope(){
+  if (musicEnabled) {
+    document.getElementById('music1').play().catch(e => console.log("Autoplay bloqueado"));
+  }
+  change('s2', 's3');
+}
+
+function growYes(){
+  grow += 0.3;
+  const yesButton = document.getElementById('yesGrow');
+  yesButton.style.transform = `scale(${grow})`;
+  yesButton.style.boxShadow = `0 8px 25px rgba(255, 107, 166, ${0.3 + grow/10})`;
+  
+  if(grow > 2){
+    change('s3', 's4');
+  }
+}
+
+function yes(){
+  if (musicEnabled) {
+    document.getElementById('music1').pause();
+    document.getElementById('music2').play().catch(e => console.log("Autoplay bloqueado"));
+  }
+  change(current(), 's5');
+  
+  // Después de cambiar a la pantalla 5, mostrar botón de volver arriba
+  setTimeout(toggleBackToTop, 100);
+}
+
+function change(a, b){
+  const screenA = document.getElementById(a);
+  const screenB = document.getElementById(b);
+  
+  screenA.classList.add('hidden');
+  
+  // Si vamos a la pantalla de la carta, permitir scroll en body
+  if (b === 's5') {
+    document.body.style.overflowY = 'auto';
+    // Desplazar al inicio de la página
+    window.scrollTo(0, 0);
+  } else {
+    document.body.style.overflowY = 'hidden';
+  }
+  
+  setTimeout(() => {
+    screenB.classList.remove('hidden');
+    toggleBackToTop();
+  }, 50);
+}
+
+function current(){
+  return [...document.querySelectorAll('.screen')]
+    .find(s => !s.classList.contains('hidden')).id;
+}
+
+function particles(e){
+  for(let i = 0; i < 20; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = (e.offsetX + Math.random() * 40 - 20) + 'px';
+    p.style.top = (e.offsetY + Math.random() * 40 - 20) + 'px';
+    p.style.width = (Math.random() * 10 + 8) + 'px';
+    p.style.height = p.style.width;
+    
+    // Colores aleatorios rosas
+    const colors = [
+      'radial-gradient(circle, #ff7bbf, #ffb3d9)',
+      'radial-gradient(circle, #ff9ec0, #ffd6e8)',
+      'radial-gradient(circle, #ff6ba6, #ff9ec0)',
+      'radial-gradient(circle, #ff4081, #ff7bbf)'
+    ];
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    
+    e.currentTarget.appendChild(p);
+    setTimeout(() => p.remove(), 1500);
+  }
+}
+
+// Inicializar
+window.addEventListener('DOMContentLoaded', () => {
+  // Asegurar que los botones "NO" en las pantallas 2, 3 y 4 tienen el comportamiento correcto
+  const noButtons = document.querySelectorAll('.no');
+  noButtons.forEach(btn => {
+    if (!btn.onclick) {
+      btn.onclick = () => {
+        if (btn.closest('#s2')) nope();
+        else if (btn.closest('#s3')) growYes();
+        // El botón NO en pantalla 4 no hace nada, como en el código original
+      };
+    }
+  });
+  
+  // Inicialmente deshabilitar scroll en el body
+  document.body.style.overflowY = 'hidden';
+});
+</script>
+
+</body>
+</html>
